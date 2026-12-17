@@ -16,7 +16,7 @@
 SDK_NAMESPACE_START
 
 // BlueprintGeneratedClass CyberneticsSwat_V2.CyberneticsSwat_V2_C
-// 0x0000 (0x28E0 - 0x28E0)
+// 0x0000 (0x29C0 - 0x29C0)
 class ACyberneticsSwat_V2_C final : public ASWATCharacter
 {
 public:

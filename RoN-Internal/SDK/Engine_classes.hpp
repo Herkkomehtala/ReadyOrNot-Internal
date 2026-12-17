@@ -10,7 +10,6 @@
 
 #include "Basic.hpp"
 
-#include "Chaos_structs.hpp"
 #include "Engine_structs.hpp"
 #include "SlateCore_structs.hpp"
 #include "CoreUObject_structs.hpp"
@@ -22,6 +21,7 @@
 #include "DeveloperSettings_structs.hpp"
 #include "DeveloperSettings_classes.hpp"
 #include "AudioPlatformConfiguration_structs.hpp"
+#include "Chaos_structs.hpp"
 #include "AudioExtensions_structs.hpp"
 #include "AudioExtensions_classes.hpp"
 #include "IrisCore_classes.hpp"
@@ -29853,8 +29853,7 @@ DUMPER7_ASSERTS_UCapsuleComponent;
 
 // Class Engine.CharacterMovementComponent
 // 0x0E00 (0x0F60 - 0x0160)
-#pragma pack(push, 0x1)
-class SDK_ALIGN(0x10) UCharacterMovementComponent : public UPawnMovementComponent
+class UCharacterMovementComponent : public UPawnMovementComponent
 {
 public:
 	uint8                                         Pad_160[0x10];                                     // 0x0160(0x0010)(Fixing Size After Last Property [ Dumper-7 ])
@@ -30039,7 +30038,7 @@ public:
 	uint8                                         Pad_D50[0x160];                                    // 0x0D50(0x0160)(Fixing Size After Last Property [ Dumper-7 ])
 	struct FRootMotionMovementParams              RootMotionParams;                                  // 0x0EB0(0x0070)(Transient, NoDestructor, NativeAccessSpecifierPublic)
 	struct FVector                                AnimRootMotionVelocity;                            // 0x0F20(0x0018)(ZeroConstructor, Transient, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
-	uint8                                         Pad_F38[0x20];                                     // 0x0F38(0x0020)(Fixing Struct Size After Last Property [ Dumper-7 ])
+	uint8                                         Pad_F38[0x28];                                     // 0x0F38(0x0028)(Fixing Struct Size After Last Property [ Dumper-7 ])
 
 public:
 	void AddForce(const struct FVector& Force);
@@ -30098,7 +30097,6 @@ public:
 		return GetDefaultObjImpl<UCharacterMovementComponent>();
 	}
 };
-#pragma pack(pop)
 DUMPER7_ASSERTS_UCharacterMovementComponent;
 
 // Class Engine.DirectionalLightComponent

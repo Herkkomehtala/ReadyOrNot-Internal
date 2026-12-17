@@ -9,72 +9,62 @@
 // FORWARD DECLARATIONS
 
 
-namespace ReadyOrNot { struct FLoadoutCategory; }
+namespace LoadoutCategory { struct FLoadoutCategory; }
+
+namespace ANIMBP_Zipcuffs_Placed_FP { struct FAnimBlueprintGeneratedConstantData; }
+
+namespace ANIMBP_Python { struct FAnimBlueprintGeneratedConstantData; }
 
 namespace ANIMBP_C2_Charge { struct FAnimBlueprintGeneratedConstantData; }
 
 namespace ANIMBP_Chemlight { struct FAnimBlueprintGeneratedConstantData; }
 
-namespace ANIMBP_Stinger_V2 { struct FAnimBlueprintGeneratedConstantData; }
-
-namespace ANIMBP_Zipcuffs_Placed_FP { struct FAnimBlueprintGeneratedConstantData; }
-
-namespace W_FPSCounter { class UW_FPSCounter_C; }
-
-namespace ABP_WP_PIS_TRP { struct FAnimBlueprintGeneratedConstantData; }
-
-namespace Coyote_lamp_red { class ACoyote_lamp_Red_C; }
-
-namespace ANIMBP_TacPhone { struct FAnimBlueprintGeneratedConstantData; }
-
 namespace ANIMBP_Zipcuffs { struct FAnimBlueprintGeneratedConstantData; }
-
-namespace ANIMBP_NVG { struct FAnimBlueprintGeneratedConstantData; }
-
-namespace LoadoutCategory { struct FLoadoutCategory; }
 
 namespace W_FPSCounter_0 { class UW_FPSCounter_C; }
 
+namespace ReadyOrNot { struct FLoadoutCategory; }
+
 namespace ANIMBP_Zipcuffs_Placed { struct FAnimBlueprintGeneratedConstantData; }
 
-namespace Coyote_lamp_Red { class ACoyote_lamp_Red_C; }
-
-namespace ANIMBP_C2_Clacker { struct FAnimBlueprintGeneratedConstantData; }
+namespace ANIMBP_Stinger_V2 { struct FAnimBlueprintGeneratedConstantData; }
 
 namespace ANIMBP_CSGAS_V2 { struct FAnimBlueprintGeneratedConstantData; }
 
+namespace ANIMBP_Tec9 { struct FAnimBlueprintGeneratedConstantData; }
 
-namespace ANIMBP_W870LL
+namespace W_FPSCounter { class UW_FPSCounter_C; }
+
+namespace ANIMBP_C2_Clacker { struct FAnimBlueprintGeneratedConstantData; }
+
+namespace ANIMBP_TacPhone { struct FAnimBlueprintGeneratedConstantData; }
+
+namespace ABP_WP_PIS_TRP { struct FAnimBlueprintGeneratedConstantData; }
+
+namespace ANIMBP_NVG { struct FAnimBlueprintGeneratedConstantData; }
+
+namespace ANIMBP_SawnOff { struct FAnimBlueprintGeneratedConstantData; }
+
+
+namespace ANIMBP_Player_TP_V3
 {
 	struct FAnimBlueprintGeneratedConstantData;
 	struct FAnimBlueprintGeneratedMutableData;
 }
 
-namespace ANIMBP_AKM
+namespace ANIMBP_AI_MoveStyle_Base_V2
 {
-	struct FAnimBlueprintGeneratedConstantData;
 	struct FAnimBlueprintGeneratedMutableData;
+	struct FAnimBlueprintGeneratedConstantData;
 }
 
 namespace ANIMBP_Head_Shared_Master
 {
-	struct FAnimBlueprintGeneratedMutableData;
 	struct FAnimBlueprintGeneratedConstantData;
-}
-
-namespace ANIMBP_P250
-{
 	struct FAnimBlueprintGeneratedMutableData;
-	struct FAnimBlueprintGeneratedConstantData;
 }
 
 namespace ANIMBP_VKS
-{
-	struct FAnimBlueprintGeneratedMutableData;
-	struct FAnimBlueprintGeneratedConstantData;
-}
-
-namespace ANIMBP_Fiveseven
 {
 	struct FAnimBlueprintGeneratedMutableData;
 	struct FAnimBlueprintGeneratedConstantData;
@@ -92,28 +82,16 @@ namespace ANIMBP_Head_Smudge
 	struct FAnimBlueprintGeneratedConstantData;
 }
 
-namespace ANIMBP_TelescopicLadder
-{
-	struct FAnimBlueprintGeneratedMutableData;
-	struct FAnimBlueprintGeneratedConstantData;
-}
-
-namespace ANIMBP_Player_TP_V3
-{
-	struct FAnimBlueprintGeneratedConstantData;
-	struct FAnimBlueprintGeneratedMutableData;
-}
-
 namespace ANIMBP_Player_TP_V4
 {
-	struct FAnimBlueprintGeneratedConstantData;
 	struct FAnimBlueprintGeneratedMutableData;
+	struct FAnimBlueprintGeneratedConstantData;
 }
 
-namespace ANIMBP_AI_MoveStyle_Base_V2
+namespace ANIMBP_Player_FP_Master
 {
-	struct FAnimBlueprintGeneratedConstantData;
 	struct FAnimBlueprintGeneratedMutableData;
+	struct FAnimBlueprintGeneratedConstantData;
 }
 
 namespace ANIMBP_M320
@@ -122,20 +100,26 @@ namespace ANIMBP_M320
 	struct FAnimBlueprintGeneratedConstantData;
 }
 
-namespace ANIMBP_Multitool
+namespace ANIMBP_TelescopicLadder
 {
 	struct FAnimBlueprintGeneratedMutableData;
 	struct FAnimBlueprintGeneratedConstantData;
+}
+
+namespace ANIMBP_Multitool
+{
+	struct FAnimBlueprintGeneratedConstantData;
+	struct FAnimBlueprintGeneratedMutableData;
 }
 
 namespace ANIMBP_G19G5
 {
-	struct FAnimBlueprintGeneratedConstantData;
 	struct FAnimBlueprintGeneratedMutableData;
+	struct FAnimBlueprintGeneratedConstantData;
 }
 
-namespace ANIMBP_Player_FP_Master
+namespace ANIMBP_W870LL
 {
-	struct FAnimBlueprintGeneratedConstantData;
 	struct FAnimBlueprintGeneratedMutableData;
+	struct FAnimBlueprintGeneratedConstantData;
 }

@@ -46,15 +46,6 @@ public:
 };
 DUMPER7_ASSERTS_FUASMagnetismZoneConfig;
 
-// ScriptStruct AimAssistSystem.UASZonesScalingConfig
-// 0x0088 (0x0088 - 0x0000)
-struct FUASZonesScalingConfig final
-{
-public:
-	struct FRuntimeFloatCurve                     ZonesScalingCurve;                                 // 0x0000(0x0088)(Edit, BlueprintVisible, BlueprintReadOnly, NativeAccessSpecifierPublic)
-};
-DUMPER7_ASSERTS_FUASZonesScalingConfig;
-
 // ScriptStruct AimAssistSystem.UASAutoAimConfig
 // 0x001C (0x001C - 0x0000)
 struct FUASAutoAimConfig final
@@ -70,6 +61,15 @@ public:
 	float                                         TimeToBlockAfterChangeTarget;                      // 0x0018(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)
 };
 DUMPER7_ASSERTS_FUASAutoAimConfig;
+
+// ScriptStruct AimAssistSystem.UASZonesScalingConfig
+// 0x0088 (0x0088 - 0x0000)
+struct FUASZonesScalingConfig final
+{
+public:
+	struct FRuntimeFloatCurve                     ZonesScalingCurve;                                 // 0x0000(0x0088)(Edit, BlueprintVisible, BlueprintReadOnly, NativeAccessSpecifierPublic)
+};
+DUMPER7_ASSERTS_FUASZonesScalingConfig;
 
 // ScriptStruct AimAssistSystem.UASSnapToTargetConfig
 // 0x001C (0x001C - 0x0000)

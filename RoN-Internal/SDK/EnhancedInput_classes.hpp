@@ -10,11 +10,11 @@
 
 #include "Basic.hpp"
 
-#include "GameplayTags_structs.hpp"
 #include "Engine_classes.hpp"
-#include "EnhancedInput_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "CoreUObject_classes.hpp"
+#include "EnhancedInput_structs.hpp"
+#include "GameplayTags_structs.hpp"
 #include "DeveloperSettings_structs.hpp"
 #include "DeveloperSettings_classes.hpp"
 #include "InputCore_structs.hpp"
@@ -432,7 +432,7 @@ DUMPER7_ASSERTS_UEnhancedInputWorldSubsystem;
 
 // Class EnhancedInput.EnhancedPlayerInput
 // 0x0358 (0x07F0 - 0x0498)
-class UEnhancedPlayerInput final : public UPlayerInput
+class UEnhancedPlayerInput : public UPlayerInput
 {
 public:
 	TMap<class UInputAction*, struct FKeyConsumptionOptions> KeyConsumptionData;                     // 0x0498(0x0050)(Protected, NativeAccessSpecifierProtected)
