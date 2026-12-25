@@ -142,6 +142,7 @@ DWORD MainThread(HMODULE Module)
     Logger::Log("[+] Ready or Not Internal Loaded");
     Logger::Log("[+] Config Loaded from: %s", Config::GetConfigPath().c_str());
     Logger::Log("[+] Press %s to TOGGLE ESP", KeyToString(Config::Get().Keys.ToggleESP).c_str());
+    Logger::Log("[+] Press %s to TOGGLE Skeleton", KeyToString(Config::Get().Keys.ToggleSkeleton).c_str());
     Logger::Log("[+] Press %s to TOGGLE Official Patch", KeyToString(Config::Get().Keys.ToggleOfficial).c_str());
     Logger::Log("[+] Press %s to RELOAD Config", KeyToString(Config::Get().Keys.ReloadConfig).c_str());
     Logger::Log("[+] Press %s to DETACH/UNLOAD", KeyToString(Config::Get().Keys.Detach).c_str());
@@ -153,6 +154,7 @@ DWORD MainThread(HMODULE Module)
     int IgnoreHUDIndex = 0;
     
     bool bEspTogglePressed = false;
+    bool bSkeletonTogglePressed = false;
     bool bOfficialTogglePressed = false;
 
     while (bRunning)
@@ -177,6 +179,16 @@ DWORD MainThread(HMODULE Module)
             }
         } else {
             bEspTogglePressed = false;
+        }
+
+        if (IsKeyPressed(Config::Get().Keys.ToggleSkeleton)) {
+            if (!bSkeletonTogglePressed) {
+                Config::Get().ESP.bSkeleton = !Config::Get().ESP.bSkeleton;
+                Logger::Log("[*] Skeleton Toggled: %s", Config::Get().ESP.bSkeleton ? "ON" : "OFF");
+                bSkeletonTogglePressed = true;
+            }
+        } else {
+            bSkeletonTogglePressed = false;
         }
 
         if (IsKeyPressed(Config::Get().Keys.ToggleOfficial)) {

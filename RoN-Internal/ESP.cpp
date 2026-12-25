@@ -12,6 +12,38 @@
 
 namespace ESP
 {
+    struct BoneLine {
+        const wchar_t* Start;
+        const wchar_t* End;
+        SDK::FName StartName;
+        SDK::FName EndName;
+    };
+
+    // Bones to connect with a line. The FNames get filled in on first use
+    BoneLine SkeletonLines[] = {
+        { L"Head", L"neck_1" },
+        { L"neck_1", L"spine_3" },
+        { L"spine_3", L"pelvis" },
+        // Left arm
+        { L"spine_3", L"clavicle_LE" },
+        { L"clavicle_LE", L"upperarm_LE" },
+        { L"upperarm_LE", L"lowerarm_LE" },
+        { L"lowerarm_LE", L"hand_LE" },
+        // Right arm
+        { L"spine_3", L"clavicle_RI" },
+        { L"clavicle_RI", L"upperarm_RI" },
+        { L"upperarm_RI", L"lowerarm_RI" },
+        { L"lowerarm_RI", L"hand_RI" },
+        // Left leg
+        { L"pelvis", L"thigh_LE" },
+        { L"thigh_LE", L"calf_LE" },
+        { L"calf_LE", L"foot_LE" },
+        // Right leg
+        { L"pelvis", L"thigh_RI" },
+        { L"thigh_RI", L"calf_RI" },
+        { L"calf_RI", L"foot_RI" },
+    };
+
     SDK::FLinearColor GetColorFromType(EEntityType Type, EEntityStatus Status)
     {
         if (Status == EEntityStatus::Dead) return { 0.4f, 0.4f, 0.4f, 1.0f };
@@ -35,9 +67,47 @@ namespace ESP
         return { C.R, C.G, C.B, C.A };
     }
 
+    void DrawSkeleton(SDK::UCanvas* Canvas, SDK::APlayerController* PC, SDK::USkeletalMeshComponent* Mesh, SDK::FLinearColor Color)
+    {
+        if (!Mesh) return;
+
+        // Bones stop moving when the character isn't rendered (behind walls), so force them to update
+        Mesh->VisibilityBasedAnimTickOption = SDK::EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+
+        for (BoneLine& Line : SkeletonLines)
+        {
+            SDK::GetStaticName(Line.Start, Line.StartName);
+            SDK::GetStaticName(Line.End, Line.EndName);
+            if (!Mesh->DoesSocketExist(Line.StartName) || !Mesh->DoesSocketExist(Line.EndName)) continue;
+
+            SDK::FVector StartPos = Mesh->GetSocketLocation(Line.StartName);
+            SDK::FVector EndPos = Mesh->GetSocketLocation(Line.EndName);
+
+            // Heads and limbs that get shot off can fly away from the body
+            if (StartPos.GetDistanceTo(EndPos) > 75.0f) continue;
+
+            SDK::FVector2D StartScreen, EndScreen;
+
+            if (Renderer::WorldToScreen(PC, StartPos, StartScreen) && 
+                Renderer::WorldToScreen(PC, EndPos, EndScreen))
+            {
+                Renderer::DrawLine(Canvas, StartScreen, EndScreen, Config::Get().ESP.SkeletonThickness, Color);
+            }
+        }
+    }
+
     void DrawEntity(SDK::UCanvas* Canvas, SDK::APlayerController* PC, const CachedEntity& Entity)
     {
         if (!Entity.Actor) return;
+
+        if (Config::Get().ESP.bSkeleton && Entity.Status != EEntityStatus::Dead)
+        {
+            if (Entity.Type == EEntityType::Suspect || Entity.Type == EEntityType::Civilian || Entity.Type == EEntityType::Ally)
+            {
+                SDK::ACharacter* Character = static_cast<SDK::ACharacter*>(Entity.Actor);
+                DrawSkeleton(Canvas, PC, Character->Mesh, GetColorFromType(Entity.Type, Entity.Status));
+            }
+        }
 
         SDK::FVector Origin;
 

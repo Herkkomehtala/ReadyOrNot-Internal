@@ -51,6 +51,7 @@ namespace Config
         // ESP
         InternalSettings.ESP.bEnabled = GetPrivateProfileIntA("ESP", "Enabled", 1, Path.c_str());
         InternalSettings.ESP.bBox = GetPrivateProfileIntA("ESP", "Box", 1, Path.c_str());
+        InternalSettings.ESP.bSkeleton = GetPrivateProfileIntA("ESP", "Skeleton", 1, Path.c_str());
         InternalSettings.ESP.bNameTags = GetPrivateProfileIntA("ESP", "NameTags", 1, Path.c_str());
         InternalSettings.ESP.bTraps = GetPrivateProfileIntA("ESP", "Traps", 1, Path.c_str());
         InternalSettings.ESP.bEvidence = GetPrivateProfileIntA("ESP", "Evidence", 1, Path.c_str());
@@ -60,6 +61,9 @@ namespace Config
         char Buffer[32];
         GetPrivateProfileStringA("ESP", "BoxThickness", "2.0", Buffer, 32, Path.c_str());
         InternalSettings.ESP.BoxThickness = std::stof(Buffer);
+
+        GetPrivateProfileStringA("ESP", "SkeletonThickness", "1.0", Buffer, 32, Path.c_str());
+        InternalSettings.ESP.SkeletonThickness = std::stof(Buffer);
 
         // Colors
         InternalSettings.ESP.ColSuspect = ReadColor("ESP", "ColorSuspect", { 1.0f, 0.0f, 0.0f, 1.0f }, Path);
@@ -77,6 +81,7 @@ namespace Config
 
         // Keys
         InternalSettings.Keys.ToggleESP = GetPrivateProfileIntA("Keys", "ToggleESP", VK_F1, Path.c_str());
+        InternalSettings.Keys.ToggleSkeleton = GetPrivateProfileIntA("Keys", "ToggleSkeleton", VK_F2, Path.c_str());
         InternalSettings.Keys.ReloadConfig = GetPrivateProfileIntA("Keys", "ReloadConfig", VK_F5, Path.c_str());
         InternalSettings.Keys.ToggleOfficial = GetPrivateProfileIntA("Keys", "ToggleOfficial", VK_F6, Path.c_str());
         InternalSettings.Keys.Detach = GetPrivateProfileIntA("Keys", "Detach", VK_F11, Path.c_str());
@@ -93,12 +98,14 @@ namespace Config
         // ESP
         WritePrivateProfileStringA("ESP", "Enabled", InternalSettings.ESP.bEnabled ? "1" : "0", Path.c_str());
         WritePrivateProfileStringA("ESP", "Box", InternalSettings.ESP.bBox ? "1" : "0", Path.c_str());
+        WritePrivateProfileStringA("ESP", "Skeleton", InternalSettings.ESP.bSkeleton ? "1" : "0", Path.c_str());
         WritePrivateProfileStringA("ESP", "NameTags", InternalSettings.ESP.bNameTags ? "1" : "0", Path.c_str());
         WritePrivateProfileStringA("ESP", "Traps", InternalSettings.ESP.bTraps ? "1" : "0", Path.c_str());
         WritePrivateProfileStringA("ESP", "Evidence", InternalSettings.ESP.bEvidence ? "1" : "0", Path.c_str());
         WritePrivateProfileStringA("ESP", "DroppedWeapon", InternalSettings.ESP.bDroppedWeapon ? "1" : "0", Path.c_str());
         WritePrivateProfileStringA("ESP", "Reportable", InternalSettings.ESP.bReportable ? "1" : "0", Path.c_str());
         WritePrivateProfileStringA("ESP", "BoxThickness", std::to_string(InternalSettings.ESP.BoxThickness).c_str(), Path.c_str());
+        WritePrivateProfileStringA("ESP", "SkeletonThickness", std::to_string(InternalSettings.ESP.SkeletonThickness).c_str(), Path.c_str());
 
         // Colors
         WriteColor("ESP", "ColorSuspect", InternalSettings.ESP.ColSuspect, Path);
@@ -116,6 +123,7 @@ namespace Config
 
         // Keys
         WritePrivateProfileStringA("Keys", "ToggleESP", std::to_string(InternalSettings.Keys.ToggleESP).c_str(), Path.c_str());
+        WritePrivateProfileStringA("Keys", "ToggleSkeleton", std::to_string(InternalSettings.Keys.ToggleSkeleton).c_str(), Path.c_str());
         WritePrivateProfileStringA("Keys", "ReloadConfig", std::to_string(InternalSettings.Keys.ReloadConfig).c_str(), Path.c_str());
         WritePrivateProfileStringA("Keys", "ToggleOfficial", std::to_string(InternalSettings.Keys.ToggleOfficial).c_str(), Path.c_str());
         WritePrivateProfileStringA("Keys", "Detach", std::to_string(InternalSettings.Keys.Detach).c_str(), Path.c_str());
