@@ -11,12 +11,14 @@ namespace Config
     struct ESPSettings {
         bool bEnabled = true;
         bool bBox = true;
+        bool bSkeleton = true;
         bool bNameTags = true;
         bool bTraps = true;
         bool bEvidence = true;
         bool bDroppedWeapon = true;
         bool bReportable = true;
         float BoxThickness = 1.0f;
+        float SkeletonThickness = 1.0f;
 
         Color ColSuspect = { 1.0f, 0.0f, 0.0f, 1.0f };
         Color ColCivilian = { 0.0f, 1.0f, 0.0f, 1.0f };
@@ -35,6 +37,7 @@ namespace Config
 
     struct Keybinds {
         int ToggleESP = VK_F1;
+        int ToggleSkeleton = VK_F2;
         int ReloadConfig = VK_F5;
         int ToggleOfficial = VK_F6;
         int Detach = VK_F11;

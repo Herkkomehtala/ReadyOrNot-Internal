@@ -15,7 +15,7 @@ I've been interested in how "game cheats" work so I decided to create an interna
 - **SDK:** SDK generated with [Dumper-7](https://github.com/Encryqed/Dumper-7)
 
 ## Features
-- **ESP:** Simple 2D Box rendering with world-to-screen projection. Hooks the in-game UI so no external UI libraries like imgui needed
+- **ESP:** Simple 2D Box and skeleton rendering with world-to-screen projection. Hooks the in-game UI so no external UI libraries like imgui needed
 - **Official Score Patch:** Memory patches `AScoringManager`, `AReadyOrNotPlayerController`, and `UCommanderProfile` to bypass "Modded" session flags. Level end screen might show modded playthrough but it counts as official.
 - **Configuration:** INI-based settings.
 
@@ -33,12 +33,14 @@ I've been interested in how "game cheats" work so I decided to create an interna
 [ESP]
 Enabled=1
 Box=1
+Skeleton=1
 NameTags=1
 Traps=1
 Evidence=1
 DroppedWeapon=1
 Reportable=1
 BoxThickness=2.0
+SkeletonThickness=1.0
 # RGBA Floats (0.0 to 1.0)
 ColorSuspect=1.00,0.00,0.00,1.00
 ColorCivilian=0.00,1.00,0.00,1.00
@@ -52,6 +54,7 @@ ColorReportable=1.00,0.50,1.00,1.00
 [Keys]
 # Keybindings
 ToggleESP=112      ; F1
+ToggleSkeleton=113 ; F2
 ReloadConfig=116   ; F5
 ToggleOfficial=117 ; F6
 DumpEntities=121   ; F10
